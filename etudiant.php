@@ -72,3 +72,61 @@ function listerEtudiants() {
     echo "\n Total : " . count($etudiants) . " étudiant(s)\n";
 }
 // 2. Ajouter un étudiant
+function ajouterEtudiant() {
+    clearScreen();
+    afficherTitre(" AJOUTER UN ÉTUDIANT");
+    
+    echo "\n Veuillez saisir les informations :\n";
+    echo "----------------------------------------\n";
+    
+    echo "Nom : ";
+    $nom = trim(fgets(STDIN));
+    
+    echo "Prénom : ";
+    $prenom = trim(fgets(STDIN));
+    
+    echo "Email : ";
+    $email = trim(fgets(STDIN));
+    
+    echo "Téléphone : ";
+    $telephone = trim(fgets(STDIN));
+    
+    if (empty($nom) || empty($prenom) || empty($email)) {
+        afficherErreur("Nom, prénom et email sont obligatoires !");
+        pause();
+        return;
+    }
+    
+    $data = lireDonnees();
+    
+    // Vérifier si l'email existe déjà
+    foreach ($data['etudiants'] as $e) {
+        if ($e['email'] == $email) {
+            afficherErreur("Cet email est déjà utilisé !");
+            pause();
+            return;
+        }
+    }
+    
+    // Générer un nouvel ID
+    $nouvelId = 1;
+    if (count($data['etudiants']) > 0) {
+        $dernierId = max(array_column($data['etudiants'], 'id'));
+        $nouvelId = $dernierId + 1;
+    }
+    
+    $nouvelEtudiant = [
+        'id' => $nouvelId,
+        'nom' => $nom,
+        'prenom' => $prenom,
+        'email' => $email,
+        'telephone' => $telephone,
+        'date_inscription' => date('Y-m-d H:i:s')
+    ];
+    
+    $data['etudiants'][] = $nouvelEtudiant;
+    ecrireDonnees($data);
+    
+    afficherSucces("Étudiant $prenom $nom ajouté avec succès ! (ID: $nouvelId)");
+    pause();
+}
