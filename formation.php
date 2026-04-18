@@ -39,3 +39,32 @@ function menuFormations() {
         }
     }
 }
+function listerFormations() {
+    $data = lireDonnees();
+    $formations = $data['formations'];
+    
+    clearScreen();
+    afficherTitre(" LISTE DES FORMATIONS");
+    
+    if (count($formations) == 0) {
+        echo "\n📭 Aucune formation disponible.\n";
+        return;
+    }
+    
+    echo "\n";
+    echo str_repeat("=", 70) . "\n";
+    echo sprintf("%-5s | %-30s | %-15s | %-10s", "ID", "TITRE", "DURÉE", "PLACES");
+    echo "\n" . str_repeat("-", 70) . "\n";
+    
+    foreach ($formations as $f) {
+        echo sprintf("%-5s | %-30s | %-15s | %-10s", 
+            $f['id'], 
+            substr($f['titre'], 0, 30), 
+            $f['duree'], 
+            $f['places']
+        );
+        echo "\n";
+    }
+    echo str_repeat("=", 70) . "\n";
+    echo "\nTotal : " . count($formations) . " formation(s)\n";
+}
