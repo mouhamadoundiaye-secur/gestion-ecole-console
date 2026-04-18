@@ -199,3 +199,54 @@ function modifierEtudiant() {
     afficherSucces("Étudiant modifié avec succès !");
     pause();
 }
+function supprimerEtudiant() {
+    clearScreen();
+    afficherTitre(" SUPPRIMER UN ÉTUDIANT");
+    
+    // D'abord afficher la liste pour que l'utilisateur voie les ID
+    listerEtudiants();
+    
+    echo "\n Entrez l'ID de l'étudiant à supprimer : ";
+    $id = trim(fgets(STDIN));
+    
+    if (!is_numeric($id)) {
+        afficherErreur("ID invalide !");
+        pause();
+        return;
+    }
+    
+    $data = lireDonnees();
+    $index = -1;
+    $nom = "";
+    $prenom = "";
+    
+    foreach ($data['etudiants'] as $i => $e) {
+        if ($e['id'] == $id) {
+            $index = $i;
+            $nom = $e['nom'];
+            $prenom = $e['prenom'];
+            break;
+        }
+    }
+    
+    if ($index == -1) {
+        afficherErreur("Étudiant non trouvé !");
+        pause();
+        return;
+    }
+    
+    echo "\n Êtes-vous sûr de vouloir supprimer l'étudiant '$prenom $nom' ?\n";
+    echo "Tapez 'OUI' pour confirmer : ";
+    $confirmation = trim(fgets(STDIN));
+    
+    if ($confirmation == 'OUI') {
+        array_splice($data['etudiants'], $index, 1);
+        ecrireDonnees($data);
+        afficherSucces("Étudiant supprimé avec succès !");
+    } else {
+        afficherErreur("Suppression annulée.");
+    }
+    
+    pause();
+}
+?>
