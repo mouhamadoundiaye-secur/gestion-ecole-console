@@ -29,3 +29,17 @@ function pause() {
     echo "\nAppuyez sur Entrée pour continuer...";
     trim(fgets(STDIN));
 }
+function afficherTitre($titre) {
+    echo "\n========================================\n";
+    echo "  $titre\n";
+    echo "========================================\n";
+}
+
+function afficherErreur($message) {
+    echo "\n $message\n";
+}
+
+function afficherSucces($message) {
+    echo "\n $message\n";
+}
+?>
