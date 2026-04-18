@@ -41,4 +41,34 @@ function menuEtudiants() {
     }
 }
 // 
-
+function listerEtudiants() {
+    $data = lireDonnees();
+    $etudiants = $data['etudiants'];
+    
+    clearScreen();
+    afficherTitre(" LISTE DES ÉTUDIANTS");
+    
+    if (count($etudiants) == 0) {
+        echo "\n📭 Aucun étudiant inscrit.\n";
+        return;
+    }
+    
+    echo "\n";
+    echo str_repeat("=", 85) . "\n";
+    echo sprintf("%-5s | %-15s | %-15s | %-30s | %-15s", "ID", "NOM", "PRÉNOM", "EMAIL", "TÉLÉPHONE");
+    echo "\n" . str_repeat("-", 85) . "\n";
+    
+    foreach ($etudiants as $e) {
+        echo sprintf("%-5s | %-15s | %-15s | %-30s | %-15s", 
+            $e['id'], 
+            substr($e['nom'], 0, 15), 
+            substr($e['prenom'], 0, 15), 
+            substr($e['email'], 0, 30),
+            substr($e['telephone'] ?? 'Non renseigné', 0, 15)
+        );
+        echo "\n";
+    }
+    echo str_repeat("=", 85) . "\n";
+    echo "\n Total : " . count($etudiants) . " étudiant(s)\n";
+}
+// 2. Ajouter un étudiant
