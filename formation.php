@@ -177,5 +177,55 @@ function modifierFormation() {
     afficherSucces("Formation modifiée avec succès !");
     pause();
 }
+function supprimerFormation() {
+    clearScreen();
+    afficherTitre(" SUPPRIMER UNE FORMATION");
+    
+    // D'abord afficher la liste pour que l'utilisateur voie les ID
+    listerFormations();
+    
+    echo "\n Entrez l'ID de la formation à supprimer : ";
+    $id = trim(fgets(STDIN));
+    
+    if (!is_numeric($id)) {
+        afficherErreur("ID invalide !");
+        pause();
+        return;
+    }
+    
+    $data = lireDonnees();
+    $index = -1;
+    $titre = "";
+    
+    foreach ($data['formations'] as $i => $f) {
+        if ($f['id'] == $id) {
+            $index = $i;
+            $titre = $f['titre'];
+            break;
+        }
+    }
+    
+    if ($index == -1) {
+        afficherErreur("Formation non trouvée !");
+        pause();
+        return;
+    }
+    
+    // Confirmation
+    echo "\n Êtes-vous sûr de vouloir supprimer la formation '$titre' ?\n";
+    echo "Tapez 'OUI' pour confirmer : ";
+    $confirmation = trim(fgets(STDIN));
+    
+    if ($confirmation == 'OUI') {
+        array_splice($data['formations'], $index, 1);
+        ecrireDonnees($data);
+        afficherSucces("Formation supprimée avec succès !");
+    } else {
+        afficherErreur("Suppression annulée.");
+    }
+    
+    pause();
+}
+?>
 
 
