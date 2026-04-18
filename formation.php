@@ -68,3 +68,114 @@ function listerFormations() {
     echo str_repeat("=", 70) . "\n";
     echo "\nTotal : " . count($formations) . " formation(s)\n";
 }
+function ajouterFormation() {
+    clearScreen();
+    afficherTitre("JOUTER UNE FORMATION");
+    
+    echo "\n Veuillez saisir les informations :\n";
+    echo "----------------------------------------\n";
+    
+    echo "Titre : ";
+    $titre = trim(fgets(STDIN));
+    
+    echo "Description : ";
+    $description = trim(fgets(STDIN));
+    
+    echo "Durée (ex: 3 ans, 6 mois) : ";
+    $duree = trim(fgets(STDIN));
+    
+    echo "Nombre de places : ";
+    $places = trim(fgets(STDIN));
+    
+    if (empty($titre) || empty($description) || empty($duree) || empty($places)) {
+        afficherErreur("Tous les champs sont obligatoires !");
+        pause();
+        return;
+    }
+    
+    $data = lireDonnees();
+    
+    // Générer un nouvel ID
+    $nouvelId = 1;
+    if (count($data['formations']) > 0) {
+        $dernierId = max(array_column($data['formations'], 'id'));
+        $nouvelId = $dernierId + 1;
+    }
+    
+    $nouvelleFormation = [
+        'id' => $nouvelId,
+        'titre' => $titre,
+        'description' => $description,
+        'duree' => $duree,
+        'places' => $places,
+        'date_creation' => date('Y-m-d H:i:s')
+    ];
+    
+    $data['formations'][] = $nouvelleFormation;
+    ecrireDonnees($data);
+    
+    afficherSucces("Formation '$titre' ajoutée avec succès ! (ID: $nouvelId)");
+    pause();
+}
+function modifierFormation() {
+    clearScreen();
+    afficherTitre(" MODIFIER UNE FORMATION");
+    
+    // D'abord afficher la liste pour que l'utilisateur voie les ID
+    listerFormations();
+    
+    echo "\n Entrez l'ID de la formation à modifier : ";
+    $id = trim(fgets(STDIN));
+    
+    if (!is_numeric($id)) {
+        afficherErreur("ID invalide !");
+        pause();
+        return;
+    }
+    
+    $data = lireDonnees();
+    $index = -1;
+    
+    foreach ($data['formations'] as $i => $f) {
+        if ($f['id'] == $id) {
+            $index = $i;
+            break;
+        }
+    }
+    
+    if ($index == -1) {
+        afficherErreur("Formation non trouvée !");
+        pause();
+        return;
+    }
+    
+    $formation = $data['formations'][$index];
+    
+    echo "\nLaissez vide pour garder la valeur actuelle.\n";
+    echo "----------------------------------------\n";
+    
+    echo "Titre actuel ({$formation['titre']}) : ";
+    $titre = trim(fgets(STDIN));
+    if (!empty($titre)) $formation['titre'] = $titre;
+    
+    echo "Description actuelle ({$formation['description']}) : ";
+    $description = trim(fgets(STDIN));
+    if (!empty($description)) $formation['description'] = $description;
+    
+    echo "Durée actuelle ({$formation['duree']}) : ";
+    $duree = trim(fgets(STDIN));
+    if (!empty($duree)) $formation['duree'] = $duree;
+    
+    echo "Places actuelles ({$formation['places']}) : ";
+    $places = trim(fgets(STDIN));
+    if (!empty($places)) $formation['places'] = $places;
+    
+    $formation['date_modification'] = date('Y-m-d H:i:s');
+    $data['formations'][$index] = $formation;
+    ecrireDonnees($data);
+    
+    afficherSucces("Formation modifiée avec succès !");
+    pause();
+}
+
+
