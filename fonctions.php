@@ -11,3 +11,21 @@ function initData() {
         file_put_contents(DATA_FILE, json_encode($data, JSON_PRETTY_PRINT));
     }
 }
+function lireDonnees() {
+    initData();
+    $contenu = file_get_contents(DATA_FILE);
+    return json_decode($contenu, true);
+}
+
+function ecrireDonnees($data) {
+    file_put_contents(DATA_FILE, json_encode($data, JSON_PRETTY_PRINT));
+}
+
+function clearScreen() {
+    echo "\033[2J\033[0;0H";
+}
+
+function pause() {
+    echo "\nAppuyez sur Entrée pour continuer...";
+    trim(fgets(STDIN));
+}
