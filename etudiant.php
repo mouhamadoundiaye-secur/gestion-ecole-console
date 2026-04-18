@@ -130,3 +130,72 @@ function ajouterEtudiant() {
     afficherSucces("Étudiant $prenom $nom ajouté avec succès ! (ID: $nouvelId)");
     pause();
 }
+function modifierEtudiant() {
+    clearScreen();
+    afficherTitre(" MODIFIER UN ÉTUDIANT");
+    
+    // D'abord afficher la liste pour que l'utilisateur voie les ID
+    listerEtudiants();
+    
+    echo "\nEntrez l'ID de l'étudiant à modifier : ";
+    $id = trim(fgets(STDIN));
+    
+    if (!is_numeric($id)) {
+        afficherErreur("ID invalide !");
+        pause();
+        return;
+    }
+    
+    $data = lireDonnees();
+    $index = -1;
+    
+    foreach ($data['etudiants'] as $i => $e) {
+        if ($e['id'] == $id) {
+            $index = $i;
+            break;
+        }
+    }
+    
+    if ($index == -1) {
+        afficherErreur("Étudiant non trouvé !");
+        pause();
+        return;
+    }
+    
+    $etudiant = $data['etudiants'][$index];
+    
+    echo "\nLaissez vide pour garder la valeur actuelle.\n";
+    echo "----------------------------------------\n";
+    
+    echo "Nom actuel ({$etudiant['nom']}) : ";
+    $nom = trim(fgets(STDIN));
+    if (!empty($nom)) $etudiant['nom'] = $nom;
+    
+    echo "Prénom actuel ({$etudiant['prenom']}) : ";
+    $prenom = trim(fgets(STDIN));
+    if (!empty($prenom)) $etudiant['prenom'] = $prenom;
+    
+    echo "Email actuel ({$etudiant['email']}) : ";
+    $email = trim(fgets(STDIN));
+    if (!empty($email)) {
+        foreach ($data['etudiants'] as $i => $e) {
+            if ($e['email'] == $email && $i != $index) {
+                afficherErreur("Cet email est déjà utilisé par un autre étudiant !");
+                pause();
+                return;
+            }
+        }
+        $etudiant['email'] = $email;
+    }
+    
+    // echo "Téléphone actuel ({$etudiant['telephone'] ?? 'Non renseigné'}) : ";
+    // $telephone = trim(fgets(STDIN));
+    // if (!empty($telephone)) $etudiant['telephone'] = $telephone;
+    
+    $etudiant['date_modification'] = date('Y-m-d H:i:s');
+    $data['etudiants'][$index] = $etudiant;
+    ecrireDonnees($data);
+    
+    afficherSucces("Étudiant modifié avec succès !");
+    pause();
+}
